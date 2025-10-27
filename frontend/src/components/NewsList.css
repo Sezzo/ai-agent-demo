@@ -1,0 +1,40 @@
+.news-list {
+  width: 100%;
+}
+
+.news-header {
+  margin-bottom: 1.5rem;
+}
+
+.news-header h2 {
+  color: #333;
+  font-size: 1.8rem;
+  border-bottom: 3px solid #667eea;
+  padding-bottom: 0.5rem;
+}
+
+.articles-container {
+  display: flex;
+  flex-direction: column;
+  gap: 1.5rem;
+}
+
+.news-empty {
+  text-align: center;
+  padding: 3rem 1rem;
+  background-color: white;
+  border-radius: 8px;
+  color: #666;
+  font-size: 1.1rem;
+  box-shadow: 0 2px 8px rgba(0, 0, 0, 0.1);
+}
+
+@media (max-width: 768px) {
+  .news-header h2 {
+    font-size: 1.3rem;
+  }
+
+  .articles-container {
+    gap: 1rem;
+  }
+}
