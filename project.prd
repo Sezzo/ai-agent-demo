@@ -1,0 +1,138 @@
+🧩 PRD: “Airbus News Aggregator”
+
+Dateiname: prd_airbus_news_aggregator.md
+Version: 1.0
+Autor: AI Product Team
+Datum: 27.10.2025
+
+1. Product Overview
+
+Ziel:
+Ein leichtgewichtiges Web-System, das automatisch aktuelle Nachrichten (der letzten 3 Tage) über „Airbus“ aus dem Internet sammelt, analysiert und in einer übersichtlichen Web-Oberfläche präsentiert.
+
+Kernidee:
+Das System soll ohne manuelle Pflege auskommen. Es crawlt News-Quellen, filtert relevante Artikel, und zeigt sie in einer sauberen, minimalen Liste an.
+→ Ziel ist eine vollständige End-to-End-Demo eines Daten-Fetch-, API- und UI-Stacks, die ein KI-Agent eigenständig entwickeln könnte.
+
+2. Problem Statement
+
+Es existieren zahlreiche Nachrichtenquellen, aber kein zentrales Tool, das kompakt alle Airbus-bezogenen News der letzten Tage bündelt.
+Dieses Projekt soll als Prototyp für einen generischen News-Aggregator dienen, der später leicht für andere Themen angepasst werden kann.
+
+3. Goals
+
+✅ Backend-Service (Node.js/Express)
+
+Holt alle News-Artikel der letzten 3 Tage über Airbus (z. B. über RSS, News-API oder Web-Scraper)
+
+Normalisiert Titel, Quelle, Veröffentlichungsdatum, URL
+
+Bietet REST-Endpoint /api/news
+
+✅ Frontend (React)
+
+Ruft Daten von /api/news ab
+
+Zeigt Liste mit Artikeln an (Titel, Datum, Quelle, Link)
+
+Optional: Filter oder Suchfeld
+
+✅ Deployable Setup
+
+Docker-Compose mit 2 Services: backend und frontend
+
+Einfache .env-Konfiguration
+
+4. Non-Goals
+
+🚫 Kein persistentes Datenbank-Setup (in-memory Cache genügt)
+🚫 Kein komplexes Scraping oder NLP (nur Schlagwortfilterung „Airbus“)
+🚫 Kein User-Login oder Authentifizierung
+
+5. Core Features & User Stories
+ID	User Story	Akzeptanzkriterien
+US-001	Als Nutzer möchte ich aktuelle Airbus-News sehen	Die Liste zeigt mindestens 5 Artikel der letzten 3 Tage
+US-002	Als Nutzer möchte ich auf den Originalartikel klicken können	Jeder Eintrag enthält klickbaren Link
+US-003	Als Entwickler möchte ich das System lokal starten können	docker compose up startet Backend + Frontend
+US-004	Als Entwickler möchte ich leicht das Thema wechseln können	Das Keyword „Airbus“ ist in .env konfigurierbar
+6. Technical Overview
+6.1 Backend
+
+Tech Stack: Node.js (v20+), Express, Axios/Node-Fetch
+
+Datenquellen:
+
+NewsAPI.org (kostenloser Plan) oder RSS-Feeds (bbc.com/news, reuters.com, aerotime.aero etc.)
+
+Endpoints:
+
+GET /api/news → [ { title, source, date, url } ]
+
+Datenfluss:
+
+Cronjob → Fetch Sources → Filter "Airbus" → Store in Memory → Serve via API
+
+6.2 Frontend
+
+Tech Stack: React oder Next.js
+
+UI: Simple responsive Liste
+
+Features:
+
+Lädt Daten per Fetch von /api/news
+
+Zeigt Titel, Quelle, Datum, Link
+
+Optional: Refresh-Button
+
+7. System Architecture (High-Level)
+┌────────────────────────┐
+│  User Browser (React)  │
+│  - List View           │
+│  - Search & Filter     │
+└─────────▲──────────────┘
+          │ fetch /api/news
+┌─────────┴──────────────┐
+│   Node.js Backend      │
+│   - News Fetcher       │
+│   - Filter (keyword)   │
+│   - Cache (3 days)     │
+└─────────▲──────────────┘
+          │
+┌─────────┴──────────────┐
+│ External News Sources  │
+│ - NewsAPI, RSS Feeds   │
+└────────────────────────┘
+
+8. AI Agent Tasks (für autonomen Dev-Agent)
+Task-ID	Beschreibung	Ziel
+T-001	Projektstruktur initialisieren (backend/, frontend/, docker-compose.yml)	Setup
+T-002	Express-Server mit /api/news Endpoint implementieren	Backend
+T-003	News-Fetcher schreiben, der API/RSS durchsucht	Backend
+T-004	Cache-System (in-memory) implementieren	Backend
+T-005	React-Frontend mit Fetch-Call erstellen	Frontend
+T-006	UI-Komponenten (ListView, Loading, ErrorState)	Frontend
+T-007	Docker-Compose konfigurieren	Deployment
+T-008	README mit Setup-Anleitung generieren	Docs
+9. Success Metrics (KPIs)
+
+⏱️ Zeit bis zum ersten News-Fetch < 5 s
+
+📰 Mindestens 5 Artikel im Frontend angezeigt
+
+⚙️ docker compose up funktioniert ohne Fehler
+
+💡 Keyword austauschbar über .env
+
+10. Future Extensions
+
+Caching in Redis oder SQLite
+
+Sentiment-Analyse der News
+
+Mehrere Themen gleichzeitig
+
+Benachrichtigung bei Breaking News
+
+UI-Filter nach Quelle oder Datum
